@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #080d0e;
+  --color-deep-blue: #102634;
+  --color-deep-green: #173b32;
+  --color-paper: #edf3ef;
+  --color-muted: #b5c9c3;
+}
+
+:root {
+  font-family: system-ui, sans-serif;
+  color: var(--color-paper);
+  background: var(--color-night);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button { cursor: pointer; }
