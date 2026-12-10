@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import BackButton from "./BackButton";
 import useSavedState from "../hooks/useSavedState";
@@ -71,7 +72,7 @@ const positions = [
   ],
 ];
 
-export default function Memories({ onBack }) {
+export default function Memories({ onBack, setViewedMemories }) {
   const [index, setIndex] = useSavedState(
     "memories-index",
     0,
@@ -79,6 +80,15 @@ export default function Memories({ onBack }) {
   );
   const reduceMotion = useReducedMotion();
   const moment = moments[index];
+
+  useEffect(() => {
+    setViewedMemories((previous) => {
+      if (previous[index]) return previous;
+      const next = [...previous];
+      next[index] = true;
+      return next;
+    });
+  }, [index, setViewedMemories]);
 
   return (
     <main

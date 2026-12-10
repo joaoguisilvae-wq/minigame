@@ -2,7 +2,7 @@ import MusicSection from "./MusicSection";
 import PhotoSection from "./PhotoSection";
 import DrawingSection from "./DrawingSection";
 
-export default function Body() {
+export default function Body({ monkeyUnlocked, finalUnlocked, photoPage, setPhotoPage }) {
   return (
     <main id="inicio">
       <div className="mx-auto max-w-6xl px-5 pb-20 pt-52 sm:px-8 sm:pt-48">
@@ -19,7 +19,7 @@ export default function Body() {
           </p>
         </div>
         <MusicSection />
-        <PhotoSection />
+        <PhotoSection monkeyUnlocked={monkeyUnlocked} finalUnlocked={finalUnlocked} page={photoPage} setPage={setPhotoPage} />
         <DrawingSection />
       </div>
     </main>

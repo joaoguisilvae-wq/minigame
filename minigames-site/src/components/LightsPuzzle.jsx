@@ -1,18 +1,7 @@
 import BackButton from "./BackButton";
-import useSavedState from "../hooks/useSavedState";
 
 const SIZE = 4;
-const emptyBoard = () => Array(SIZE * SIZE).fill(false);
-
-export default function LightsPuzzle({ onBack, updateBoard }) {
-  const [lights, setLights] = useSavedState(
-    "lights",
-    emptyBoard,
-    (value) =>
-      Array.isArray(value) &&
-      value.length === SIZE * SIZE &&
-      value.every((light) => typeof light === "boolean"),
-  );
+export default function LightsPuzzle({ onBack, updateBoard, lights, setLights }) {
   const won = lights.every(Boolean);
 
   function press(index) {

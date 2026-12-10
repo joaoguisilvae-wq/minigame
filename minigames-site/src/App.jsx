@@ -6,6 +6,7 @@ import SecretDialog from "./components/SecretDialog";
 import LightsPuzzle from "./components/LightsPuzzle";
 import Memories from "./components/Memories";
 import useSavedState from "./hooks/useSavedState";
+import { photos } from "./data/media";
 
 function lightNeighbors(previous, index, size) {
   const next = [...previous];
@@ -46,15 +47,43 @@ function App() {
     (value) => typeof value === "boolean",
   );
   const [memoriesOpen, setMemoriesOpen] = useState(false);
+  const [photoPage, setPhotoPage] = useSavedState(
+    "photo-page",
+    0,
+    (value) => Number.isInteger(value) && value >= 0 && value < Math.ceil(photos.length / 6),
+  );
+  const [finalUnlocked, setFinalUnlocked] = useSavedState(
+    "final-unlocked",
+    false,
+    (value) => typeof value === "boolean",
+  );
+  const [lights, setLights] = useSavedState(
+    "lights",
+    () => Array(16).fill(false),
+    (value) => Array.isArray(value) && value.length === 16 && value.every((light) => typeof light === "boolean"),
+  );
+  const [viewedMemories, setViewedMemories] = useSavedState(
+    "memories-viewed",
+    () => Array(6).fill(false),
+    (value) => Array.isArray(value) && value.length === 6 && value.every((viewed) => typeof viewed === "boolean"),
+  );
   if (loggedIn && puzzleOpen)
     return (
       <LightsPuzzle
-        onBack={() => setPuzzleOpen(false)}
+        onBack={() => {
+          setPhotoPage(0);
+          setPuzzleOpen(false);
+        }}
         updateBoard={lightNeighbors}
+        lights={lights}
+        setLights={setLights}
       />
     );
   if (loggedIn && memoriesUnlocked && memoriesOpen)
-    return <Memories onBack={() => setMemoriesOpen(false)} />;
+    return <Memories onBack={() => {
+      setPhotoPage(0);
+      setMemoriesOpen(false);
+    }} setViewedMemories={setViewedMemories} />;
   return (
     <>
       <NavBar
@@ -69,7 +98,7 @@ function App() {
           setMemoriesOpen(false);
         }}
       />
-      <Body />
+      <Body monkeyUnlocked={lights.every(Boolean) && viewedMemories.every(Boolean)} finalUnlocked={finalUnlocked} photoPage={photoPage} setPhotoPage={setPhotoPage} />
       <Footer />
       {loggedIn && (
         <>
@@ -81,7 +110,7 @@ function App() {
           >
             ‹
           </button>
-          <button
+          {!finalUnlocked && <button
             type="button"
             onClick={() => setSecretOpen(true)}
             aria-label="Abrir segredo"
@@ -91,16 +120,23 @@ function App() {
               aria-hidden="true"
               className="h-2 w-2 rounded-full bg-current"
             />
-          </button>
+          </button>}
           {secretOpen && (
             <SecretDialog
               onClose={() => setSecretOpen(false)}
               onSubmit={(password) => {
-                if (password.replace(/\s/g, "").toLowerCase() !== "youremember?")
-                  return "Senha incorreta. Tente novamente.";
-                setMemoriesUnlocked(true);
-                setSecretOpen(false);
-                return "";
+                const normalized = password.replace(/\s/g, "").toLowerCase();
+                if (normalized === "youremember?") {
+                  setMemoriesUnlocked(true);
+                  setSecretOpen(false);
+                  return "";
+                }
+                if (normalized === "teamo!") {
+                  setFinalUnlocked(true);
+                  setSecretOpen(false);
+                  return "";
+                }
+                return "Senha incorreta. Tente novamente.";
               }}
             />
           )}

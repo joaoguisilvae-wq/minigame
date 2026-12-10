@@ -195,7 +195,7 @@ export default function NavBar({
             href="#inicio"
             className="text-lg font-semibold tracking-tight text-paper"
           >
-            Nosso cantinho<span className="text-muted">.</span>
+            For her<span className="text-muted">.</span>
           </a>
           <div className="order-3 flex w-full flex-wrap justify-center gap-x-5 text-sm text-muted sm:order-none sm:w-auto sm:gap-x-8">
             {links.map((link) => (

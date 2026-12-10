@@ -1,24 +1,21 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { photos } from "../data/media";
-import useSavedState from "../hooks/useSavedState";
+import MonkeySecret from "./MonkeySecret";
 
 const PHOTOS_PER_PAGE = 6;
+const monkeyBinary = Array.from(new TextEncoder().encode("Ultima senha: TE AMO!"),
+  (byte) => byte.toString(2).padStart(8, "0"),
+).join(" ");
 const galleryPhotos = [
   ...photos.filter((photo) => !photo.src.endsWith("/foto-05.jpeg")),
   ...photos.filter((photo) => photo.src.endsWith("/foto-05.jpeg")),
 ];
 
-export default function PhotoSection() {
-  const [page, setPage] = useSavedState(
-    "photo-page",
-    0,
-    (value) =>
-      Number.isInteger(value) &&
-      value >= 0 &&
-      value < Math.ceil(photos.length / PHOTOS_PER_PAGE),
-  );
+export default function PhotoSection({ monkeyUnlocked, finalUnlocked, page, setPage }) {
   const [direction, setDirection] = useState(1);
+  const [secretOpen, setSecretOpen] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
   const reduceMotion = useReducedMotion();
   const pageCount = Math.ceil(photos.length / PHOTOS_PER_PAGE);
   const currentPhotos = galleryPhotos.slice(
@@ -30,6 +27,20 @@ export default function PhotoSection() {
     if (nextPage < 0 || nextPage >= pageCount || nextPage === page) return;
     setDirection(nextPage > page ? 1 : -1);
     setPage(nextPage);
+  }
+
+  async function copyMessage() {
+    try {
+      await navigator.clipboard.writeText(monkeyBinary);
+      setCopyStatus("Mensagem copiada!");
+    } catch {
+      setCopyStatus("Não foi possível copiar automaticamente. Selecione e copie a mensagem acima.");
+    }
+  }
+
+  function openSecret() {
+    setSecretOpen(true);
+    copyMessage();
   }
 
   return (
@@ -75,12 +86,16 @@ export default function PhotoSection() {
                     key={photo.src}
                     className="overflow-hidden rounded-2xl border border-white/10 bg-deep-blue/60"
                   >
-                    <img
+                    {monkeyUnlocked && photo.src.endsWith("/foto-05.jpeg") ? (
+                    <button type="button" onClick={openSecret} aria-label="Descobrir o segredo do macaco" className="block w-full">
+                      <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-contain" />
+                    </button>
+                    ) : <img
                       src={photo.src}
                       alt={photo.alt}
                       loading="lazy"
                       className="aspect-[4/3] w-full object-contain"
-                    />
+                    />}
                     {photo.caption && (
                       <figcaption className="p-4 text-sm text-muted">
                         {photo.caption}
@@ -88,6 +103,16 @@ export default function PhotoSection() {
                     )}
                   </figure>
                 ))}
+                {finalUnlocked && currentPhotos.some((photo) => photo.src.endsWith("/foto-05.jpeg")) && (
+                  <button
+                    type="button"
+                    disabled
+                    className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-white/15 bg-deep-green/40 px-4 text-center text-paper"
+                  >
+                    <span className="text-sm font-medium">Uma nova página</span>
+                    <span className="text-xs text-muted">Em breve</span>
+                  </button>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -134,6 +159,7 @@ export default function PhotoSection() {
           </p>
         </div>
       )}
+      {secretOpen && <MonkeySecret onClose={() => setSecretOpen(false)} copyStatus={copyStatus} onCopy={copyMessage} binary={monkeyBinary} />}
     </section>
   );
 }
