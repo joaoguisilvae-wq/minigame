@@ -20,6 +20,108 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  isolation: isolate;
 }
 
-button { cursor: pointer; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 35%, rgba(28, 78, 76, 0.3), transparent 35%),
+    radial-gradient(
+      ellipse at 75% 60%,
+      rgba(25, 58, 87, 0.38),
+      transparent 38%
+    ),
+    radial-gradient(ellipse at 50% 90%, rgba(22, 67, 53, 0.24), transparent 32%);
+  filter: blur(48px);
+  animation: ghost-drift 24s ease-in-out infinite alternate;
+}
+
+@keyframes ghost-drift {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.music-carousel {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.music-carousel-track {
+  display: flex;
+  width: 100%;
+  gap: 4%;
+}
+.music-carousel-cover {
+  flex: 0 0 55%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-deep-green);
+}
+.music-carousel-blur {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20%;
+  pointer-events: none;
+  backdrop-filter: blur(7px);
+}
+.music-carousel-blur-left {
+  left: 0;
+  mask-image: linear-gradient(to right, #000 5%, transparent);
+  background: linear-gradient(to right, rgba(8, 13, 14, 0.72), transparent);
+}
+.music-carousel-blur-right {
+  right: 0;
+  mask-image: linear-gradient(to left, #000 5%, transparent);
+  background: linear-gradient(to left, rgba(8, 13, 14, 0.72), transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-paper);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-muted;
+  }
+  .section-title {
+    @apply mt-4 text-4xl font-semibold tracking-tight sm:text-5xl;
+  }
+  .empty-state {
+    @apply flex min-h-64 flex-col items-start justify-center rounded-3xl border border-dashed border-white/20 bg-deep-blue/30 p-7 sm:p-10;
+  }
+  .player-control {
+    @apply flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-xs text-paper hover:bg-white/10 disabled:opacity-30;
+  }
+}
