@@ -1,16 +1,25 @@
-# React + Vite
+# Nosso cantinho
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site em React e Vite, com Tailwind CSS e Motion.
 
-Currently, two official plugins are available:
+Para detalhes das telas, dos segredos, do progresso salvo e das limitações de segurança, consulte [DOCUMENTACAO.md](./DOCUMENTACAO.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Executar
 
-## React Compiler
+Instale as dependências com `pnpm install` e inicie o servidor com `pnpm dev`. Também é possível usar `npm run dev` se as dependências já estiverem instaladas. Para verificar o projeto, execute `npm run lint` e `npm run build`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Adicionar músicas e fotos
 
-## Expanding the ESLint configuration
+Coloque os arquivos dentro da pasta `public`, por exemplo em `public/musicas`, `public/capas` e `public/fotos`. Para músicas, edite a lista em `src/data/media.js` usando caminhos a partir de `/`:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```js
+export const songs = [
+  { title: 'Música no YouTube', youtubeId: 'ID_DO_VIDEO' },
+  { title: 'Nossa música', artist: 'Artista', cover: '/capas/capa.jpg', audio: '/musicas/musica.mp3' },
+]
+
+```
+
+Para vídeos do YouTube, use `youtubeId` com o valor após `v=` no link; a miniatura e o player serão carregados pelo YouTube. Para arquivos locais, informe `audio` e opcionalmente `cover`. O artista é opcional.
+
+As fotos ficam em `public/fotos`, numeradas como `foto-01.jpeg`, `foto-02.jpeg` e assim por diante. Para adicionar outra, use o próximo número e acrescente uma descrição correspondente ao fim de `photoDescriptions` em `src/data/media.js`. A galeria mostra seis por página. O desenho é temporário e não é salvo ao sair da página.
