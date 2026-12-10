@@ -7,7 +7,7 @@ Site pessoal feito para celulares, com navegação recolhível, músicas, fotogr
 ## Tecnologias e execução
 
 - React e Vite para a aplicação; Tailwind CSS para a maior parte dos estilos.
-- Motion para transições das capas, das fotos, das lembranças, da navegação e do botão de voltar. O fundo usa uma animação CSS de gradientes desfocados. As animações respeitam a preferência do sistema por movimento reduzido.
+- Motion para transições das capas, das fotos, das lembranças, da navegação e do botão de voltar. O fundo usa partículas discretas em azul e verde com tsParticles, além de uma animação CSS de gradientes desfocados. Com movimento reduzido, as partículas ficam paradas e a animação do gradiente é desativada.
 - A paleta é definida em `src/index.css`, usando preto, azul escuro e verde escuro com tons claros para o texto. Os efeitos de fundo também ficam nesse arquivo.
 
 Na pasta `minigames-site`, use `pnpm install` e `pnpm dev`. Os comandos `npm run lint` e `npm run build` verificam, respectivamente, o código com ESLint e a compilação de produção. `npm run preview` permite visualizar o build localmente.
@@ -45,7 +45,7 @@ As músicas configuradas usam o YouTube incorporado, com seus próprios controle
 
 ### Fotos e desenho
 
-A galeria possui 29 imagens organizadas em cinco páginas, com setas para avançar ou voltar. Exibe duas colunas no celular e três em telas maiores. As imagens usam carregamento progressivo e descrições alternativas.
+A galeria possui 29 imagens organizadas em cinco páginas, com setas para avançar ou voltar. Exibe duas colunas no celular e três em telas maiores. As imagens usam carregamento progressivo e descrições alternativas. Ao voltar das telas de lembranças ou do desafio de luzes, a galeria retorna à primeira página.
 
 O quadro permite desenhar com mouse ou toque e limpar o canvas. O desenho é temporário: não é salvo ao sair ou atualizar a página.
 
@@ -57,9 +57,13 @@ O círculo no canto inferior direito abre um diálogo de senha. Letras maiúscul
 
 O botão de voltar das telas secundárias mostra uma seta dentro de um círculo e se expande ao passar o mouse ou receber foco. Em telas de toque, o primeiro toque revela o texto e o segundo retorna.
 
+Após concluir o desafio de luzes e visitar cada uma das seis lembranças, a foto do macaco na galeria passa a abrir uma mensagem em binário. Ao abri-la, o site tenta copiar a mensagem automaticamente; se o navegador bloquear a cópia, é possível selecioná-la e copiá-la manualmente.
+
+A última senha também é digitada no círculo de segredo e ignora maiúsculas e espaços, mantendo a pontuação. Ao acertá-la, o círculo desaparece e um botão para uma página futura aparece ao lado do macaco. O botão permanece desativado até essa página ser criada.
+
 ## Progresso no navegador
 
-O hook `useSavedState` guarda valores no `localStorage` com o prefixo `nosso-cantinho:v1:`. São salvos o estado de login, o desbloqueio de lembranças, as 16 luzes e os índices da música, da página de fotos e da lembrança. Senhas digitadas não são gravadas nesse armazenamento. Sair encerra o login, mas preserva os desbloqueios e o tabuleiro, inclusive após completar o desafio.
+O hook `useSavedState` guarda valores no `localStorage` com o prefixo `nosso-cantinho:v1:`. São salvos o estado de login, os desbloqueios de lembranças e da página futura, as lembranças visitadas, as 16 luzes e os índices da música, da página de fotos e da lembrança. O registro de visitas começa com esta versão: visitantes que já tinham passado pelas lembranças precisam abri-las novamente. Senhas digitadas não são gravadas nesse armazenamento. Sair encerra o login, mas preserva os desbloqueios e o tabuleiro, inclusive após completar o desafio.
 
 Os dados pertencem ao navegador e à origem do site: outro dispositivo, outro navegador, outra porta local ou uma versão publicada terá armazenamento separado. Ao limpar os dados do navegador, o progresso é perdido. Se o armazenamento estiver indisponível, a aplicação continua funcionando, mas as alterações não são persistidas. A página retorna à tela inicial após uma recarga; o progresso fica disponível ao acessar novamente cada área.
 
