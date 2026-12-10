@@ -5,6 +5,7 @@ import { useState } from "react";
 import SecretDialog from "./components/SecretDialog";
 import LightsPuzzle from "./components/LightsPuzzle";
 import Memories from "./components/Memories";
+import FinalPage from "./components/FinalPage";
 import useSavedState from "./hooks/useSavedState";
 import { photos } from "./data/media";
 
@@ -47,6 +48,7 @@ function App() {
     (value) => typeof value === "boolean",
   );
   const [memoriesOpen, setMemoriesOpen] = useState(false);
+  const [finalOpen, setFinalOpen] = useState(false);
   const [photoPage, setPhotoPage] = useSavedState(
     "photo-page",
     0,
@@ -67,6 +69,8 @@ function App() {
     () => Array(6).fill(false),
     (value) => Array.isArray(value) && value.length === 6 && value.every((viewed) => typeof viewed === "boolean"),
   );
+  if (finalUnlocked && finalOpen)
+    return <FinalPage onBack={() => setFinalOpen(false)} />;
   if (loggedIn && puzzleOpen)
     return (
       <LightsPuzzle
@@ -96,9 +100,10 @@ function App() {
           setPuzzleOpen(false);
           setSecretOpen(false);
           setMemoriesOpen(false);
+          setFinalOpen(false);
         }}
       />
-      <Body monkeyUnlocked={lights.every(Boolean) && viewedMemories.every(Boolean)} finalUnlocked={finalUnlocked} photoPage={photoPage} setPhotoPage={setPhotoPage} />
+      <Body monkeyUnlocked={lights.every(Boolean) && viewedMemories.every(Boolean)} finalUnlocked={finalUnlocked} photoPage={photoPage} setPhotoPage={setPhotoPage} onOpenFinal={() => { setFinalOpen(true); window.scrollTo(0, 0); }} />
       <Footer />
       {loggedIn && (
         <>

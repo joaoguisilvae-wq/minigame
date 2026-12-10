@@ -12,7 +12,7 @@ const galleryPhotos = [
   ...photos.filter((photo) => photo.src.endsWith("/foto-05.jpeg")),
 ];
 
-export default function PhotoSection({ monkeyUnlocked, finalUnlocked, page, setPage }) {
+export default function PhotoSection({ monkeyUnlocked, finalUnlocked, page, setPage, onOpenFinal }) {
   const [direction, setDirection] = useState(1);
   const [secretOpen, setSecretOpen] = useState(false);
   const [copyStatus, setCopyStatus] = useState("");
@@ -106,11 +106,11 @@ export default function PhotoSection({ monkeyUnlocked, finalUnlocked, page, setP
                 {finalUnlocked && currentPhotos.some((photo) => photo.src.endsWith("/foto-05.jpeg")) && (
                   <button
                     type="button"
-                    disabled
-                    className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-white/15 bg-deep-green/40 px-4 text-center text-paper"
+                    onClick={onOpenFinal}
+                    className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-white/15 bg-deep-green/40 px-4 text-center text-paper transition-colors hover:bg-deep-green/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
                   >
                     <span className="text-sm font-medium">Uma nova página</span>
-                    <span className="text-xs text-muted">Em breve</span>
+                    <span className="text-xs text-muted">Toque para abrir</span>
                   </button>
                 )}
               </motion.div>
