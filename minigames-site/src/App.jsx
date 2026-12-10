@@ -1,6 +1,6 @@
 import NavBar from "./components/NavBar";
 import Body from "./components/Body";
-import Foolter from "./components/Foolter";
+import Footer from "./components/Footer";
 import { useState } from "react";
 import SecretDialog from "./components/SecretDialog";
 import LightsPuzzle from "./components/LightsPuzzle";
@@ -70,7 +70,7 @@ function App() {
         }}
       />
       <Body />
-      <Foolter />
+      <Footer />
       {loggedIn && (
         <>
           <button
@@ -96,7 +96,7 @@ function App() {
             <SecretDialog
               onClose={() => setSecretOpen(false)}
               onSubmit={(password) => {
-                if (password.trim() !== "You remember?")
+                if (password.replace(/\s/g, "").toLowerCase() !== "youremember?")
                   return "Senha incorreta. Tente novamente.";
                 setMemoriesUnlocked(true);
                 setSecretOpen(false);

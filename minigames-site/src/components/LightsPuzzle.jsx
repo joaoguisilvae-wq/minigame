@@ -47,16 +47,19 @@ export default function LightsPuzzle({ onBack, updateBoard }) {
             />
           ))}
         </div>
-        <p aria-live="polite" className="mt-6 min-h-6 text-sm text-paper">
-          {won ? "Você acendeu todas as luzes!" : ""}
-        </p>
-        <button
-          type="button"
-          onClick={() => setLights(emptyBoard())}
-          className="mt-4 min-h-11 rounded-full border border-white/20 px-5 text-sm text-muted hover:text-paper"
-        >
-          Recomeçar
-        </button>
+        <div aria-live="polite" className="mt-6 min-h-6 text-paper">
+          {won && (
+            <p aria-label="Enigma: palavras de 1, 6, 4, 2 e 4 letras" className="flex flex-wrap justify-center gap-x-4 gap-y-2 font-mono text-lg">
+              {[1, 6, 4, 2, 4].map((length, index) => (
+                <span key={index} aria-hidden="true" className="inline-flex gap-1">
+                  {Array.from({ length }, (_, letterIndex) => (
+                    <span key={letterIndex}>_</span>
+                  ))}
+                </span>
+              ))}
+            </p>
+          )}
+        </div>
       </div>
     </main>
   );

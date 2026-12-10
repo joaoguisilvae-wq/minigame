@@ -1,34 +1,39 @@
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { photos } from "../data/media";
 import BackButton from "./BackButton";
 import useSavedState from "../hooks/useSavedState";
 
-// Textos provisórios: altere as frases ou os índices para contar outra história.
+// Textos provisórios e arquivos das fotos de cada lembrança.
 const moments = [
   {
-    photo: 7,
-    text: "Alguns momentos fazem a gente querer guardar o tempo em um lugar seguro.",
+    photo: "WhatsApp Image 2026-12-10 at 17.52.52 (5).jpeg",
+    alt: "Selfie de uma pessoa de óculos em uma sala",
+    text: "24 de fevereiro - A primeira e uma das minhas preferidas fotos de ti, provavelmente uma das fotos que mais visitei e sempre fico me relembrando de como era tudo mais simples mas ao mesmo tempo tão incerto nessa época.",
   },
   {
-    photo: 24,
-    text: "Um sorriso, uma fotografia e mais uma lembrança para levar com a gente.",
+    photo: "WhatsApp Image 2026-12-10 at 17.52.52 (4).jpeg",
+    alt: "Duas pessoas sentadas juntas para uma selfie",
+    text: "8 de maio - Essa sempre passa despercebida, mas olhando agora me traz uma nostalgia, 2 meses que estavamos 'juntos' comparado a agora parece tão pouco.",
   },
   {
-    photo: 27,
-    text: "Entre desenhos, conversas e detalhes, construímos um pedacinho da nossa história.",
+    photo: "WhatsApp Image 2026-12-10 at 17.52.52 (3).jpeg",
+    alt: "Grupo de amigos reunido em uma comemoração",
+    text: "9 de Junho - Nossos amigos ai☝🏿, todo mundo mudou mt de lá pra cá, mas o importante é que ainda estamos juntos e que td mundo ficou bem e, principalmente, passou de ano.",
   },
   {
-    photo: 12,
-    text: "Até os momentos mais simples ganham um significado especial.",
+    photo: "WhatsApp Image 2026-12-10 at 17.52.52 (2).jpeg",
+    alt: "Mãos segurando doces embrulhados",
+    text: "1 de setembro - Um dos momentos que mais sinto falta, devo ter passado mais tempo nessa fila doq na do pq. residencial ksksksk, hj em dia eu fico triste por nn ter te acompanhado no onibus todas os dias, mas eu sei q na época era oque eu pensava ser o melhor.",
   },
   {
-    photo: 9,
-    text: "Algumas lembranças ficam marcadas nos pequenos detalhes.",
+    photo: "WhatsApp Image 2026-12-10 at 17.52.52 (1).jpeg",
+    alt: "Pessoa de vestido entre plantas",
+    text: "24 de outubro - Vc toda feliz falando com o Mario❤️, amo esse teu vestido ksksmkk fica td bunita vc. Exatos 9 meses dps da primeira foto, tenho certeza q eu nem esperava td isso, agr sinto a sua falta 24/7 e fico triste pensando em nós.",
   },
   {
-    photo: 21,
-    text: "E ainda há tantas páginas esperando para serem preenchidas.",
+    photo: "WhatsApp Image 2026-12-10 at 17.52.52.jpeg",
+    alt: "Duas pessoas juntas em frente a uma árvore de Natal",
+    text: "17 de dezembro - A minha foto favorita, nn por ser a que estamos mais bonitos ksksksks but por me causar um sentimento inexplicável, e sempre me lembra do quanto eu te amo.",
   },
 ];
 
@@ -74,7 +79,6 @@ export default function Memories({ onBack }) {
   );
   const reduceMotion = useReducedMotion();
   const moment = moments[index];
-  const photo = photos[moment.photo];
 
   return (
     <main
@@ -133,8 +137,8 @@ export default function Memories({ onBack }) {
                 className="block w-full overflow-hidden rounded-2xl bg-night/60"
               >
                 <img
-                  src={photo.src}
-                  alt={photo.alt}
+                  src={`${import.meta.env.BASE_URL}Lembranças/${moment.photo}`}
+                  alt={moment.alt}
                   className="aspect-[4/3] w-full object-contain"
                 />
               </button>

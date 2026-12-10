@@ -4,6 +4,10 @@ import { photos } from "../data/media";
 import useSavedState from "../hooks/useSavedState";
 
 const PHOTOS_PER_PAGE = 6;
+const galleryPhotos = [
+  ...photos.filter((photo) => !photo.src.endsWith("/foto-05.jpeg")),
+  ...photos.filter((photo) => photo.src.endsWith("/foto-05.jpeg")),
+];
 
 export default function PhotoSection() {
   const [page, setPage] = useSavedState(
@@ -17,7 +21,7 @@ export default function PhotoSection() {
   const [direction, setDirection] = useState(1);
   const reduceMotion = useReducedMotion();
   const pageCount = Math.ceil(photos.length / PHOTOS_PER_PAGE);
-  const currentPhotos = photos.slice(
+  const currentPhotos = galleryPhotos.slice(
     page * PHOTOS_PER_PAGE,
     (page + 1) * PHOTOS_PER_PAGE,
   );
@@ -39,7 +43,8 @@ export default function PhotoSection() {
         Momentos guardados<span className="text-muted">.</span>
       </h2>
       <p className="mt-4 max-w-lg leading-7 text-muted">
-        Um lugar para revisitar os instantes que merecem ser lembrados.
+        Um lugar para revisitar os moMentos que mErecem ser leMbrados,
+        guardados com carinho no álBum.
       </p>
       {photos.length ? (
         <div className="mt-10">

@@ -58,7 +58,7 @@ export default function DrawingSection() {
             Deixe sua marca<span className="text-muted">.</span>
           </h2>
           <p className="mt-4 max-w-lg leading-7 text-muted">
-            Um espaço em branco para rabiscar o que vier à cabeça.
+            Um Espaço para cRiar o que vier à cabeça, que tal?
           </p>
         </div>
         <button

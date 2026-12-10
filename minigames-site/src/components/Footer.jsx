@@ -1,4 +1,4 @@
-const Foolter = () => {
+const Footer = () => {
   return (
     <footer>
       <div className="border-t border-muted/20 bg-night/50 py-8">
@@ -44,4 +44,4 @@ const Foolter = () => {
   );
 };
 
-export default Foolter;
+export default Footer;

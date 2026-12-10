@@ -18,7 +18,7 @@ export default function MusicSection() {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState("");
-  const sectionRef = useRef(null);
+  const cardRef = useRef(null);
   const audioRef = useRef(null);
   const reduceMotion = useReducedMotion();
   const lastWheel = useRef(0);
@@ -46,13 +46,6 @@ export default function MusicSection() {
         songs.length < 2
       )
         return;
-      const rect = sectionRef.current?.getBoundingClientRect();
-      if (
-        !rect ||
-        rect.top > window.innerHeight * 0.55 ||
-        rect.bottom < window.innerHeight * 0.45
-      )
-        return;
       const direction = event.deltaY > 0 ? 1 : -1;
       if (
         (direction > 0 && index === songs.length - 1) ||
@@ -65,8 +58,9 @@ export default function MusicSection() {
       lastWheel.current = now;
       selectSong(index + direction);
     }
-    window.addEventListener("wheel", handleWheel, { passive: false });
-    return () => window.removeEventListener("wheel", handleWheel);
+    const card = cardRef.current;
+    card?.addEventListener("wheel", handleWheel, { passive: false });
+    return () => card?.removeEventListener("wheel", handleWheel);
   });
 
   async function togglePlayback() {
@@ -89,7 +83,6 @@ export default function MusicSection() {
   return (
     <section
       id="musicas"
-      ref={sectionRef}
       className="scroll-mt-52 border-t border-white/10 py-20 sm:scroll-mt-36 sm:py-24"
       aria-labelledby="music-title"
     >
@@ -101,11 +94,11 @@ export default function MusicSection() {
           </h2>
         </div>
         <p className="max-w-xs text-sm leading-6 text-muted">
-          Canções que merecem um lugar especial por aqui.
+          Canções que meRecem um lugar Especial por aqui.
         </p>
       </div>
       {song ? (
-        <div className="mx-auto mt-10 max-w-2xl rounded-3xl border border-white/10 bg-deep-blue/60 px-4 py-8 sm:px-8 sm:py-10">
+        <div ref={cardRef} className="mx-auto mt-10 max-w-2xl rounded-3xl border border-white/10 bg-deep-blue/60 px-4 py-8 sm:px-8 sm:py-10">
           <div
             className="music-carousel mx-auto max-w-xl"
             role="region"
@@ -225,7 +218,7 @@ export default function MusicSection() {
                 Deslize as capas ou use as setas para trocar de música.
               </span>
               <span className="hidden sm:inline">
-                Role para explorar as músicas ou use as setas.
+                Role sobre este cartão para explorar as músicas ou use as setas.
               </span>
             </p>
             {song.youtubeId ? (
