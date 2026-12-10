@@ -39,7 +39,7 @@ A barra no topo apresenta links para músicas, fotos e desenho, além do login. 
 
 ### Músicas
 
-O carrossel mostra uma capa central e partes das capas vizinhas, com bordas desfocadas e transição horizontal. As setas e as capas permitem selecionar uma faixa; no celular também é possível deslizar horizontalmente. No computador, a roda do mouse percorre as faixas quando a seção está no centro da tela e volta à rolagem normal nas extremidades.
+O carrossel mostra uma capa central e partes das capas vizinhas, com bordas desfocadas e transição horizontal. As setas e as capas permitem selecionar uma faixa; no celular também é possível deslizar horizontalmente. No computador, a roda do mouse percorre as faixas quando o ponteiro está sobre o cartão de músicas e volta à rolagem normal nas extremidades. Fora do cartão, a página rola normalmente.
 
 As músicas configuradas usam o YouTube incorporado, com seus próprios controles e um link alternativo para o vídeo. Alguns vídeos podem impedir incorporação. O componente também aceita um arquivo de áudio local, com controles e linha do tempo próprios. A faixa não começa automaticamente quando selecionada; a reprodução depende da interação do visitante e das regras do navegador.
 
@@ -51,15 +51,15 @@ O quadro permite desenhar com mouse ou toque e limpar o canvas. O desenho é tem
 
 ### Segredos e desafio
 
-Depois do login, uma seta discreta à esquerda abre o desafio 4 × 4. Todas as luzes começam apagadas; tocar em uma posição alterna apenas seus vizinhos acima, abaixo, à esquerda e à direita. O objetivo é acender todas. O botão “Recomeçar” limpa o tabuleiro.
+Depois do login, uma seta discreta à esquerda abre o desafio 4 × 4. Todas as luzes começam apagadas; tocar em uma posição alterna apenas seus vizinhos acima, abaixo, à esquerda e à direita. O objetivo é acender todas. Ao completar o desafio, aparecem espaços que indicam o tamanho das palavras do enigma das lembranças.
 
-O círculo no canto inferior direito abre um diálogo de senha. A senha correta libera o botão “Lembranças” na navegação. A página exibe seis fotos com frases provisórias; o visitante avança tocando na foto ou nas setas. Há até três letras discretas por tela, compondo juntas um anagrama. As frases, fotos escolhidas, posições das letras e possíveis fundos individuais são configurados em `src/components/Memories.jsx`.
+O círculo no canto inferior direito abre um diálogo de senha. Letras maiúsculas em posições incomuns nos textos da página inicial formam uma pista, na ordem de leitura. A senha ignora diferenças entre maiúsculas e minúsculas e espaços, mas mantém a pontuação. A senha correta libera o botão “Lembranças” na navegação. A página exibe seis fotos com textos personalizados; o visitante avança tocando na foto ou nas setas. Há até três letras discretas por tela, compondo juntas um anagrama. As frases, fotos escolhidas, posições das letras e possíveis fundos individuais são configurados em `src/components/Memories.jsx`.
 
 O botão de voltar das telas secundárias mostra uma seta dentro de um círculo e se expande ao passar o mouse ou receber foco. Em telas de toque, o primeiro toque revela o texto e o segundo retorna.
 
 ## Progresso no navegador
 
-O hook `useSavedState` guarda valores no `localStorage` com o prefixo `nosso-cantinho:v1:`. São salvos o estado de login, o desbloqueio de lembranças, as 16 luzes e os índices da música, da página de fotos e da lembrança. Senhas digitadas não são gravadas nesse armazenamento. Sair encerra o login, mas preserva os desbloqueios e o tabuleiro; recomeçar o desafio salva o tabuleiro apagado.
+O hook `useSavedState` guarda valores no `localStorage` com o prefixo `nosso-cantinho:v1:`. São salvos o estado de login, o desbloqueio de lembranças, as 16 luzes e os índices da música, da página de fotos e da lembrança. Senhas digitadas não são gravadas nesse armazenamento. Sair encerra o login, mas preserva os desbloqueios e o tabuleiro, inclusive após completar o desafio.
 
 Os dados pertencem ao navegador e à origem do site: outro dispositivo, outro navegador, outra porta local ou uma versão publicada terá armazenamento separado. Ao limpar os dados do navegador, o progresso é perdido. Se o armazenamento estiver indisponível, a aplicação continua funcionando, mas as alterações não são persistidas. A página retorna à tela inicial após uma recarga; o progresso fica disponível ao acessar novamente cada área.
 
@@ -71,12 +71,12 @@ Edite `songs` em `src/data/media.js`. Para um vídeo do YouTube, use `{ title, a
 
 ### Fotografias
 
-Os arquivos são numerados em `public/fotos/` como `foto-01.jpeg`, `foto-02.jpeg` e assim por diante. Para acrescentar uma foto, use o próximo número e acrescente a descrição correspondente ao fim de `photoDescriptions` em `src/data/media.js`. As lembranças referenciam fotos por índice, começando em zero; mudar a ordem da lista pode alterar as fotos exibidas nelas.
+Os arquivos da galeria são numerados em `public/fotos/` como `foto-01.jpeg`, `foto-02.jpeg` e assim por diante. Para acrescentar uma foto, use o próximo número e acrescente a descrição correspondente ao fim de `photoDescriptions` em `src/data/media.js`. A galeria coloca `foto-05.jpeg` (o macaco) por último, independentemente da ordem dos arquivos. As fotos de lembranças ficam em `public/Lembranças/` e são configuradas, junto com suas descrições, em `src/components/Memories.jsx`.
 
 ## Limitações e próximos passos
 
 - Validar as telas, os gestos e o fundo animado em celulares e navegadores reais, inclusive com movimento reduzido.
 - Verificar se cada vídeo do YouTube permite reprodução incorporada e se as mídias usadas podem ser publicadas.
-- Definir as frases definitivas, os fundos individuais das lembranças e outros enigmas desejados.
+- Definir os fundos individuais das lembranças e outros enigmas desejados.
 - Adicionar autenticação e proteção de arquivos no servidor antes de tratar o conteúdo como privado.
 - O desenho ainda não é persistido, e a seleção da música não guarda sua posição de reprodução.
